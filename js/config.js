@@ -6,7 +6,7 @@
 window.BTB_CONFIG = {
 
   siteName: "Beyond the Brush",
-  siteUrl: "https://arafinartistry.com",     // also in index.html, robots.txt, sitemap.xml
+  siteUrl: "https://www.arafinartistry.com",     // also in index.html, robots.txt, sitemap.xml
   instagram: "https://www.instagram.com/arafinartistry",
 
   // DEMO MODE

@@ -34,7 +34,7 @@ all user data already goes through one file, `js/backend.js`.
 ### 2. Google sign in
 1. Google Cloud Console → OAuth client (Web). Authorised redirect URI: the one Supabase shows under Auth → Providers → Google.
 2. Supabase → Auth → Providers → Google → paste client id and secret.
-3. Supabase → Auth → URL configuration → Site URL `https://arafinartistry.com`.
+3. Supabase → Auth → URL configuration → Site URL `https://www.arafinartistry.com`.
 4. Add the Supabase script to `index.html` before `js/backend.js`:
    `<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>`
 5. In `js/backend.js`:

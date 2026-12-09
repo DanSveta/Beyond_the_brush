@@ -1,7 +1,7 @@
 # Beyond the Brush
 
 Personal branding for makeup artists, by Arafin Artistry.
-Live at **https://arafinartistry.com**
+Live at **https://www.arafinartistry.com**
 
 A static site: plain HTML, CSS and JavaScript. No build step, no packages.
 Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages).

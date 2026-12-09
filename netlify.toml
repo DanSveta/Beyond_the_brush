@@ -20,9 +20,9 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# www -> main domain
+# main domain -> www
 [[redirects]]
-  from = "https://www.arafinartistry.com/*"
-  to = "https://arafinartistry.com/:splat"
+  from = "https://arafinartistry.com/*"
+  to = "https://www.arafinartistry.com/:splat"
   status = 301
   force = true
