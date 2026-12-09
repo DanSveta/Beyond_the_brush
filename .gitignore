@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+.netlify/
+.vercel/
+# Big video files: host them on a video service (see docs/VIDEOS.md)
+videos/**/*.mp4
+videos/**/*.mov
