@@ -22,7 +22,7 @@ window.BTB_CONFIG = {
   // Waitlist ("Join free" email form)
   //   "netlify" = sent to Netlify Forms (works automatically when hosted on Netlify)
   //   "none"    = not sent anywhere (shows a thank you only)
-  waitlist: "netlify",
+  waitlist: "none",
 
   // AI tools
   //   Inside Claude the tools use Claude directly. On the live site they use
