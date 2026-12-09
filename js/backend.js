@@ -129,11 +129,27 @@
   // ---------- AI tools ----------
   // Returns an object with .json(prompt, options) or null.
   // null makes every tool use its built in example answers.
+  // Photos are shrunk in the browser before sending (max 1024px) so uploads stay small.
   function fileToDataUrl(f) {
     return new Promise(function (res, rej) {
-      var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(f);
+      var r = new FileReader();
+      r.onerror = rej;
+      r.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 1024 / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/jpeg", 0.85));
+        };
+        img.onerror = function () { res(r.result); };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
     });
   }
+  var endpointReady = null; // Promise<boolean>, checked once per visit
   var ai = {
     model: function () {
       try {
@@ -141,22 +157,36 @@
           return window.claude.use("sample").catch(function () { return ai.endpointModel(); });
         }
       } catch (e) {}
-      return Promise.resolve(ai.endpointModel());
+      return ai.endpointModel();
     },
+    // Live AI through /api/ai once the key is added in Vercel. Until then: null (example answers).
     endpointModel: function () {
-      if (!CFG.aiEndpoint) return null;
-      return {
-        json: function (prompt, opts) {
-          var imgs = (opts && opts.images) || [];
-          return Promise.all(imgs.map(fileToDataUrl)).then(function (images) {
-            return fetch(CFG.aiEndpoint, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ prompt: prompt, images: images })
+      if (!CFG.aiEndpoint) return Promise.resolve(null);
+      if (!endpointReady) {
+        endpointReady = fetch(CFG.aiEndpoint, { method: "GET" })
+          .then(function (r) { return r.ok ? r.json() : { ready: false }; })
+          .then(function (j) { return !!(j && j.ready); })
+          .catch(function () { return false; });
+      }
+      return endpointReady.then(function (ready) {
+        if (!ready) return null;
+        return {
+          json: function (prompt, opts) {
+            var imgs = (opts && opts.images) || [];
+            return Promise.all(imgs.map(fileToDataUrl)).then(function (images) {
+              return fetch(CFG.aiEndpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ prompt: prompt, images: images })
+              });
+            }).then(function (r) {
+              if (r.status === 429) throw { code: "rate_limited" };
+              if (!r.ok) throw new Error("ai " + r.status);
+              return r.json();
             });
-          }).then(function (r) { if (!r.ok) throw new Error("ai " + r.status); return r.json(); });
-        }
-      };
+          }
+        };
+      });
     }
   };
 

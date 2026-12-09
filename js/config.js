@@ -25,7 +25,7 @@ window.BTB_CONFIG = {
   waitlist: "none",
 
   // AI tools
-  //   Inside Claude the tools use Claude directly. On the live site they use
-  //   built in example answers until aiEndpoint is set (see docs/BACKEND.md).
-  aiEndpoint: ""                              // e.g. "/api/ai"
+  //   Live AI runs through api/ai.js (a Vercel function). It switches on by itself
+  //   once ANTHROPIC_API_KEY is added in Vercel. Until then the tools show example answers.
+  aiEndpoint: "/api/ai"
 };
